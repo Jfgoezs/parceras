@@ -1,12 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { CalendarOutlined, DeleteOutlined, EditOutlined, EyeOutlined, FileTextOutlined, GiftOutlined, PlusOutlined, UndoOutlined } from '@ant-design/icons';
 import { Button, Input, Modal, Popconfirm, Space, Switch, Table, Tag, Tooltip, message } from 'antd';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { etiquetaParcera } from '../../../shared/dominio';
 import { useDatosComunes } from '../../hooks/useDatosComunes';
 import { mensajeError, parcerasAPI } from '../../services/api';
 import { authService } from '../../services/auth';
-import ParceraDetail from './ParceraDetail';
 import ParceraForm from './ParceraForm';
 
 const SECCIONES = [
@@ -25,7 +24,6 @@ const ParcerasTable = () => {
   const [busqueda, setBusqueda] = useState('');
   const [archivadas, setArchivadas] = useState(false);
   const [editando, setEditando] = useState(state?.nueva ? 'nueva' : null); // null: cerrado, 'nueva' o la parcera
-  const [detalle, setDetalle] = useState(null);
 
   const loadParceras = useCallback(async () => {
     setLoading(true);
@@ -70,7 +68,7 @@ const ParcerasTable = () => {
 
   const columnas = [
     { title: 'Documento', dataIndex: 'documento', width: 140, fixed: 'left', sorter: (a, b) => a.documento.localeCompare(b.documento) },
-    { title: 'Nombre Completo', dataIndex: 'nombre_completo', width: 200, sorter: (a, b) => a.nombre_completo.localeCompare(b.nombre_completo) },
+    { title: 'Nombre Completo', dataIndex: 'nombre_completo', width: 200, sorter: (a, b) => a.nombre_completo.localeCompare(b.nombre_completo), render: (v, p) => <Link to={`/parceras/${p.documento}`}>{v}</Link> },
     { title: 'Edad', dataIndex: 'edad', width: 80, sorter: (a, b) => (a.edad ?? 0) - (b.edad ?? 0), render: (v) => v ?? 'N/A' },
     { title: 'Teléfono', dataIndex: 'telefono', width: 120 },
     {
@@ -97,7 +95,7 @@ const ParcerasTable = () => {
       fixed: 'right',
       render: (_, p) => (
         <Space size="small">
-          {boton('Ver detalles', { icon: <EyeOutlined />, onClick: () => setDetalle(p) })}
+          {boton('Ver ficha', { icon: <EyeOutlined />, onClick: () => navigate(`/parceras/${p.documento}`) })}
           {!archivadas && boton('Editar', { icon: <EditOutlined />, onClick: () => setEditando(p) })}
           {esAdmin && !archivadas && (
             <Popconfirm
@@ -138,7 +136,6 @@ const ParcerasTable = () => {
       <Modal title={editando === 'nueva' ? 'Nueva Parcera' : 'Editar Parcera'} open={!!editando} onCancel={() => setEditando(null)} footer={null} width={800} destroyOnHidden>
         {editando && <ParceraForm initialValues={editando === 'nueva' ? null : editando} onSubmit={handleSubmit} onCancel={() => setEditando(null)} />}
       </Modal>
-      <ParceraDetail parcera={detalle} onClose={() => setDetalle(null)} />
     </div>
   );
 };

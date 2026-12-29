@@ -1,0 +1,23 @@
+.grafica-tarjeta { height: 100%; border-radius: 12px; }
+.grafica-nota { color: #595959; font-size: 13px; margin-bottom: 20px; }
+.grafica { list-style: none; margin: 0; padding: 0; color: #262626; font-size: 13px; }
+
+.barras li { display: grid; grid-template-columns: minmax(110px, 40%) 1fr; gap: 12px; align-items: center; padding: 6px 0; border-radius: 4px; }
+.barras .pista { display: flex; align-items: center; gap: 8px; }
+.barras .marca { height: 16px; min-width: 2px; border-radius: 0 4px 4px 0; background: #c05a90; }
+
+.columnas { display: flex; height: 340px; border-bottom: 1px solid #d9d9d9; margin-bottom: 28px; }
+.columnas li { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; border-radius: 4px 4px 0 0; }
+.columnas .marca { width: 24px; border-radius: 4px 4px 0 0; background: #c05a90; }
+.columnas .valor { margin-bottom: 4px; }
+.columnas .mes { position: absolute; top: calc(100% + 6px); color: #595959; }
+
+.grafica .valor { font-weight: 600; }
+.grafica li:hover .marca, .grafica li:focus-visible .marca { background: #a9427a; }
+.grafica li:hover, .grafica li:focus-visible { background: #fafafa; }
+
+.alertas { list-style: none; margin: 0; padding: 0; }
+.alertas li { padding: 12px 0; border-bottom: 1px solid #f0f0f0; }
+.alertas li:last-child { border-bottom: 0; }
+.alertas .ant-tag { margin: 2px 6px 2px 0; }
+.alertas .cabecera { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 4px; }

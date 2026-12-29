@@ -63,3 +63,18 @@
     padding: 16px;
   }
 }
+
+/* Ficha de parcera: en pantalla y al exportar a PDF */
+.solo-imprimir { display: none; }
+.evento .ant-tag { margin: 4px 6px 0 0; }
+
+@media print {
+  @page { margin: 14mm; }
+  body { background: #fff; }
+  .solo-imprimir { display: inline; }
+  .ant-layout-header, .no-imprimir, .ant-message { display: none !important; }
+  .ant-layout, .ant-layout-content, .contenido { margin: 0 !important; padding: 0 !important; background: #fff !important; box-shadow: none !important; }
+  .ficha .ant-col-lg-14, .ficha .ant-col-lg-10 { flex: 0 0 100% !important; max-width: 100% !important; }
+  .evento, .ant-descriptions, .ant-alert { break-inside: avoid; }
+  .ant-tag, .ant-alert { print-color-adjust: exact; }
+}

@@ -50,6 +50,9 @@ export const RIESGOS = [
   { campo: 'tendencias_ansiosas', etiqueta: 'Tendencias ansiosas' },
 ];
 
+/** Días sin acompañamiento a partir de los cuales una parcera requiere atención. */
+export const DIAS_SIN_SEGUIMIENTO = 30;
+
 export const TIPOS_EVIDENCIA = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',

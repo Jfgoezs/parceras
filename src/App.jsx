@@ -11,6 +11,7 @@ import LoginPage from './pages/LoginPage';
 const MainLayout = lazy(() => import('./components/Layout/MainLayout'));
 const DashboardPage = lazy(() => import('./pages/DashboardPage'));
 const ParcerasPage = lazy(() => import('./pages/ParcerasPage'));
+const ParceraFichaPage = lazy(() => import('./pages/ParceraFichaPage'));
 const CaracterizacionPage = lazy(() => import('./pages/CaracterizacionPage'));
 const SeguimientosPage = lazy(() => import('./pages/SeguimientosPage'));
 const OportunidadesPage = lazy(() => import('./pages/OportunidadesPage'));
@@ -37,6 +38,7 @@ const App = () => (
             <Route index element={<Navigate to="/dashboard" replace />} />
             <Route path="dashboard" element={<DashboardPage />} />
             <Route path="parceras" element={<ParcerasPage />} />
+            <Route path="parceras/:documento" element={<ParceraFichaPage />} />
             <Route path="caracterizacion/:documento?" element={<CaracterizacionPage />} />
             <Route path="seguimientos/:documento?" element={<SeguimientosPage />} />
             <Route path="oportunidades/:documento?" element={<OportunidadesPage />} />

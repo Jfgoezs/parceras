@@ -135,6 +135,7 @@ const MainLayout = () => {
         }}
       >
         <div
+          className="contenido"
           style={{
             padding: '24px',
             background: '#ffffff',
@@ -145,6 +146,7 @@ const MainLayout = () => {
         >
           {user?.solo_lectura && (
             <Alert
+              className="no-imprimir"
               type="info"
               showIcon
               style={{ marginBottom: '24px' }}

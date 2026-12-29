@@ -1,12 +1,63 @@
 # Parceras
 
-Sistema de acompañamiento psicosocial: registro de parceras, caracterización, seguimientos con evidencias y oportunidades. Demo de portafolio con datos ficticios.
+[![Pruebas](https://github.com/Jfgoezs/parceras/actions/workflows/pruebas.yml/badge.svg)](https://github.com/Jfgoezs/parceras/actions/workflows/pruebas.yml)
 
-**Demo:** https://parceras.jfgoezs.online. Entra con `admin` / `admin` (administrador) o `user` / `user` (psicólogo). Son cuentas de solo lectura con datos ficticios.
+Sistema para un programa de acompañamiento psicosocial a mujeres. Reúne el registro de participantes, su caracterización, los seguimientos con evidencias y las oportunidades de estudio o trabajo, y avisa quién necesita atención primero.
 
-Un solo proyecto: React + Vite (`src/`), API Express (`server/`, publicada en Vercel desde `api/index.js`), reglas compartidas (`shared/`) y PostgreSQL con Prisma (`prisma/`).
+**Demo:** https://parceras.jfgoezs.online
 
-**Roles.** `ADMIN` ve todo y administra psicólogos, catálogos y parceras archivadas. `PSICOLOGO` solo accede a sus parceras asignadas.
+| Usuario | Contraseña | Vista |
+| --- | --- | --- |
+| `admin` | `admin` | Administración: todas las parceras, psicólogos y catálogos |
+| `user` | `user` | Psicólogo: solo sus parceras asignadas |
+
+Son cuentas de solo lectura y todos los datos son ficticios.
+
+![Panel con alertas y gráficas](docs/capturas/panel.png)
+
+## Qué hace
+
+- **Panel:** alertas por riesgos o falta de seguimiento, seguimientos por mes, factores de riesgo, comunas y estado de las oportunidades.
+- **Ficha de cada parcera:** datos, caracterización y línea de tiempo en una sola página, con exportación a PDF.
+- **Caracterización:** 68 preguntas en 6 pasos, con preguntas que aparecen según las respuestas.
+- **Seguimientos:** factores de riesgo y archivos de evidencia privados.
+- **Administración:** psicólogos, catálogos editables y archivado de parceras sin perder su historial.
+
+| Ficha con línea de tiempo | Caracterización por pasos |
+| --- | --- |
+| ![Ficha](docs/capturas/ficha.png) | ![Caracterización](docs/capturas/caracterizacion.png) |
+
+| Listado de parceras | Ingreso |
+| --- | --- |
+| ![Listado](docs/capturas/parceras.png) | ![Ingreso](docs/capturas/login.png) |
+
+## Arquitectura
+
+```mermaid
+flowchart LR
+  N[Navegador<br/>React + Vite] -->|/api, JWT| E[Express<br/>función de Vercel]
+  E -->|Prisma| P[(PostgreSQL<br/>Neon)]
+  E -->|lectura y permisos| B[(Vercel Blob<br/>privado)]
+  N -->|subida directa autorizada| B
+```
+
+| Carpeta | Contenido |
+| --- | --- |
+| `src/` | Interfaz en React con Ant Design |
+| `server/` | API Express; Vercel la publica desde `api/index.js` |
+| `shared/` | Reglas que usan la interfaz y la API |
+| `prisma/` | Esquema, migraciones y datos iniciales |
+| `tests/` | Pruebas de la API contra PostgreSQL y de la interfaz |
+
+## Decisiones técnicas
+
+- **Un solo despliegue.** Interfaz y API comparten dominio, así que no hay CORS ni versiones desfasadas entre ambas.
+- **Reglas compartidas.** El formulario de caracterización se define una vez en `shared/`: con esa definición se dibuja en pantalla y se valida en la API.
+- **Permisos en el servidor.** Cada consulta se filtra por el psicólogo asignado. Pedir una parcera ajena responde 404, para no revelar que existe.
+- **Evidencias privadas.** Las funciones de Vercel limitan el tamaño de cada petición, por eso el archivo sube directo al almacén con un permiso temporal. La descarga siempre pasa por la API.
+- **Fechas sin hora.** Viajan como `AAAA-MM-DD` para que la zona horaria no cambie el día.
+- **Gráficas sin librería.** Son barras simples en HTML y CSS: pesan poco y funcionan con teclado.
+- **Demo siempre vigente.** Una tarea diaria adelanta las fechas de los datos ficticios para que el panel no envejezca.
 
 ## Uso local
 
@@ -20,6 +71,7 @@ Requiere Node 22.12 o superior y PostgreSQL.
    - `npm run db:admin`, con `ADMIN_EMAIL`, `ADMIN_NOMBRE` y `ADMIN_PASSWORD`.
    - `npm run db:seed:demo`, con `DEMO_PASSWORD` y `ALLOW_DEMO_SEED=true`. Crea `admin@demo.example`, `psicologa1@demo.example` y `psicologa2@demo.example` con datos ficticios.
    - `npm run db:seed:visitantes`, con `ALLOW_DEMO_SEED=true`. Crea los accesos públicos `admin` y `user`, de solo lectura. No lo uses con datos reales.
+   - `npm run db:seed:ampliar`, con `ALLOW_DEMO_SEED=true` y después de los dos anteriores. Agrega 32 parceras ficticias con historial para el panel.
 6. `npm run dev` y abre http://localhost:3000
 
 ### Si ya tienes una base creada con el `parceras.sql` original
@@ -38,12 +90,13 @@ npx prisma migrate resolve --applied 0_init
 | `DATABASE_URL_UNPOOLED` | donde corran las migraciones | Conexión directa |
 | `JWT_SECRET` | local y Vercel | Firma de sesiones, mínimo 32 caracteres |
 | `BLOB_READ_WRITE_TOKEN` | Vercel | Evidencias. Debe ser un Blob store **privado** |
+| `CRON_SECRET` | Vercel, solo en la demo | Activa la tarea diaria que adelanta las fechas ficticias (documentos `1090000001` a `1090000199`). No la definas con datos reales |
 
 Sin Blob, en local las evidencias se guardan en `uploads/`; en Vercel la subida queda deshabilitada.
 
 ## Pruebas
 
-`npm test` necesita `TEST_DATABASE_URL` apuntando a una base exclusiva de pruebas: **se borra en cada ejecución**.
+`npm test` necesita `TEST_DATABASE_URL` apuntando a una base exclusiva de pruebas: **se borra en cada ejecución**. GitHub Actions las corre en cada push a `main` y en cada pull request.
 
 ## Despliegue
 

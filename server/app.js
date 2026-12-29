@@ -1,6 +1,7 @@
 import express from 'express';
 import prisma from './db.js';
 import { getDashboard } from './controllers/dashboard.controller.js';
+import { cronDemo } from './lib/demo.js';
 import { manejarErrores, noEncontrado } from './lib/http.js';
 import { authRequired, bloquearSoloLectura } from './middlewares/auth.middleware.js';
 import authRoutes from './routes/auth.routes.js';
@@ -25,6 +26,7 @@ app.get('/api/health', async (req, res) => {
   res.json({ status: 'OK' });
 });
 app.use('/api/auth', authRoutes);
+app.get('/api/cron/demo', cronDemo);
 
 // Todo lo que sigue exige sesión
 app.use('/api', authRequired, bloquearSoloLectura);

@@ -4,6 +4,8 @@ import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import { useNavigate } from 'react-router-dom';
 import { dashboardAPI, mensajeError } from '../services/api';
+import Alertas from '../components/Dashboard/Alertas';
+import Graficas, { SeguimientosPorMes } from '../components/Dashboard/Graficas';
 import StatsCards from '../components/Dashboard/StatsCards';
 import { 
   TeamOutlined, 
@@ -26,6 +28,7 @@ const DashboardPage = () => {
     oportunidades: 0
   });
   const [actividad, setActividad] = useState([]);
+  const [panel, setPanel] = useState(null);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -37,6 +40,7 @@ const DashboardPage = () => {
       const { data } = await dashboardAPI.get();
       setStats(data.stats);
       setActividad(data.actividad);
+      setPanel(data);
     } catch (error) {
       message.error(mensajeError(error, 'Error al cargar el dashboard'));
     } finally {
@@ -68,6 +72,16 @@ const DashboardPage = () => {
       <div style={{ marginBottom: '40px' }}>
         <StatsCards stats={stats} />
       </div>
+
+      {panel && (
+        <>
+          <Row gutter={[24, 24]} style={{ marginBottom: '24px' }}>
+            <Col xs={24} lg={12}><Alertas alertas={panel.alertas} /></Col>
+            <Col xs={24} lg={12}><SeguimientosPorMes meses={panel.graficas.meses} /></Col>
+          </Row>
+          <Graficas graficas={panel.graficas} />
+        </>
+      )}
 
       {/* Acciones rápidas */}
       <Row gutter={[24, 24]} style={{ marginBottom: '40px' }}>

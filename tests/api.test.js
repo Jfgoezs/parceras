@@ -215,4 +215,34 @@ describe('administración', () => {
     expect(body.actividad.length).toBeGreaterThan(0);
     expect((await como('eva').get('/dashboard').expect(200)).body.stats.parceras).toBe(0);
   });
+  it('el panel avisa de riesgos y de falta de seguimiento, sin mostrar parceras ajenas', async () => {
+    const hace = (n) => new Date(new Date(Date.now() - n * 86_400_000).toISOString().slice(0, 10));
+    const crear = (documento, seguimientos, alta = 100) => prisma.parceras.create({
+      data: { documento, nombre_completo: documento, psicologo_documento: '1000000002', comuna: '01', created_at: hace(alta), seguimientos: { create: seguimientos } },
+    });
+    await crear('2000000001', [{ fecha_acompanamiento: hace(5), ninguna: true }, { fecha_acompanamiento: hace(40), amenazas: true }]); // al día: el riesgo no está en el último
+    await crear('2000000002', [{ fecha_acompanamiento: hace(3), amenazas: true, tendencias_ansiosas: true }]);
+    await crear('2000000003', [{ fecha_acompanamiento: hace(60), ninguna: true }]);
+    await crear('2000000004', []);
+    await crear('2000000005', [], 2); // recién registrada
+    const { body } = await como('eva').get('/dashboard').expect(200);
+    expect(body.alertas.map((a) => a.documento)).toEqual(['2000000002', '2000000004', '2000000003']);
+    expect(body.alertas[0].riesgos).toEqual(['amenazas', 'tendencias_ansiosas']);
+    expect(body.alertas[1].sin_seguimientos).toBe(true);
+    expect(body.graficas.meses).toHaveLength(6);
+    expect(body.graficas.riesgos[0]).toEqual({ campo: 'amenazas', total: 2 });
+    expect(body.graficas.comunas).toEqual([{ comuna: '01', total: 5 }]);
+  });
+  it('el cron de la demo exige su clave y solo mueve los datos ficticios', async () => {
+    await request(app).get('/api/cron/demo').expect(404);
+    process.env.CRON_SECRET = 'secreto-de-prueba';
+    await request(app).get('/api/cron/demo').set('Authorization', 'Bearer otro').expect(404);
+    await prisma.seguimientos.updateMany({ where: { parcera_documento: '1090000001' }, data: { fecha_acompanamiento: new Date('2026-01-10') } });
+    const ajeno = () => prisma.seguimientos.findFirst({ where: { parcera_documento: '2000000003' } });
+    const antes = await ajeno();
+    const llamar = async () => (await request(app).get('/api/cron/demo').set('Authorization', 'Bearer secreto-de-prueba').expect(200)).body.dias;
+    expect(await llamar()).toBeGreaterThan(0);
+    expect(await llamar()).toBe(0);
+    expect((await ajeno()).fecha_acompanamiento).toEqual(antes.fecha_acompanamiento);
+  });
 });
