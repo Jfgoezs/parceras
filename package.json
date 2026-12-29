@@ -1,0 +1,50 @@
+{
+  "name": "parceras",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"node --env-file-if-exists=.env --watch server/index.js\" \"vite\"",
+    "build": "prisma generate && vite build",
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "postinstall": "prisma generate",
+    "test": "vitest run",
+    "db:migrate": "prisma migrate deploy",
+    "db:seed": "node --env-file-if-exists=.env prisma/seed-catalogos.js",
+    "db:seed:demo": "node --env-file-if-exists=.env prisma/seed-demo.js",
+    "db:admin": "node --env-file-if-exists=.env prisma/crear-admin.js"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^6.3.4",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "@vercel/blob": "^3.0.1",
+    "antd": "^6.7.5",
+    "axios": "^1.23.0",
+    "bcryptjs": "^3.0.3",
+    "dayjs": "^1.11.23",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@vitejs/plugin-react": "^6.4.0",
+    "concurrently": "^10.1.0",
+    "jsdom": "^31.3.0",
+    "prisma": "^7.10.1",
+    "supertest": "^7.3.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "short_name": "Parceras",
+  "name": "Parceras - Acompañamiento psicosocial",
+  "icons": [{ "src": "favicon.png", "type": "image/png", "sizes": "any" }],
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#db75ac",
+  "background_color": "#ffffff"
+}

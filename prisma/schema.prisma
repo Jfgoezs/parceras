@@ -1,0 +1,221 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model caracterizacion {
+  parcera_documento             String    @id @db.VarChar(20)
+  profesional_encargada         String    @db.VarChar(200)
+  tipo_documento                String?   @db.VarChar(20)
+  numero_documento              String?   @db.VarChar(20)
+  primer_nombre                 String?   @db.VarChar(100)
+  segundo_nombre                String?   @db.VarChar(100)
+  primer_apellido               String?   @db.VarChar(100)
+  segundo_apellido              String?   @db.VarChar(100)
+  fecha_nacimiento              DateTime? @db.Date
+  sexo                          String?   @db.VarChar(20)
+  identidad_genero              String?   @db.VarChar(50)
+  orientacion_sexual            String?   @db.VarChar(50)
+  telefono                      String?   @db.VarChar(20)
+  celular                       String?   @db.VarChar(20)
+  correo                        String?   @db.VarChar(100)
+  nacionalidad                  String?   @db.VarChar(50)
+  tiene_discapacidad            Boolean   @default(false)
+  tipo_discapacidad             String?   @db.VarChar(100)
+  grupo_etnico                  String?   @db.VarChar(100)
+  victima_conflicto             Boolean   @default(false)
+  situacion_calle               Boolean   @default(false)
+  estado_civil                  String?   @db.VarChar(50)
+  regimen_salud                 String?   @db.VarChar(100)
+  eps                           String?   @db.VarChar(100)
+  numero_hijos                  Int       @default(0)
+  vive_con_hijos                Boolean   @default(false)
+  composicion_hogar             String?
+  necesidades_salud             String[]  @default([])
+  participa_pormisderechos      String?   @db.VarChar(30)
+  inseguridad_alimentaria       Boolean?
+  consume_spa                   Boolean?
+  observaciones_salud           String?
+  direccion                     String?
+  barrio                        String?   @db.VarChar(100)
+  comuna                        String?   @db.VarChar(100)
+  forma_tenencia                String?   @db.VarChar(100)
+  lugar_ejerce                  String[]  @default([])
+  nivel_educativo               String?   @db.VarChar(100)
+  tiene_diploma                 Boolean?
+  tiene_saber11                 String?   @db.VarChar(30)
+  estudia_actualmente           Boolean?
+  tiempo_sin_estudiar           String?   @db.VarChar(50)
+  situacion_laboral_actual      String?   @db.VarChar(100)
+  experiencia_laboral           Boolean?
+  campos_experiencia            String[]  @default([])
+  tiempo_experiencia            String?   @db.VarChar(50)
+  cuenta_bancaria               Boolean?
+  tiene_rut                     Boolean?
+  tiene_hoja_vida               Boolean?
+  quiere_trabajar               Boolean?
+  campos_interes_trabajo        String[]  @default([])
+  quiere_estudiar               Boolean?
+  campos_interes_estudio        String[]  @default([])
+  quiere_emprender              Boolean?
+  campos_interes_emprendimiento String[]  @default([])
+  tiene_emprendimiento          Boolean?
+  tipo_emprendimiento           String?   @db.VarChar(200)
+  pasatiempos                   String[]  @default([])
+  created_at                    DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at                    DateTime  @default(now()) @db.Timestamptz(6)
+  telefono_emergencia           String?   @db.VarChar(20)
+  nombre_emergencia             String?   @db.VarChar(200)
+  hechos_victimizantes          String[]  @default([])
+  registro_unico_victimas       String?   @db.VarChar(30)
+  explotacion_sexual            String?   @db.VarChar(30)
+  trata_personas                String?   @db.VarChar(30)
+  condicion_calle               String?   @db.VarChar(60)
+  doc_tarjeta_identidad         String?   @db.VarChar(30)
+  doc_cedula                    String?   @db.VarChar(30)
+  doc_ppt                       String?   @db.VarChar(30)
+  doc_libreta_militar           String?   @db.VarChar(30)
+  tiene_hijos                   Boolean?
+  edades_hijos                  String?   @db.VarChar(100)
+  menores_sin_buen_comienzo     Boolean?
+  personas_hogar                Int?
+  parentescos                   String[]  @default([])
+  sustancias                    String[]  @default([])
+  estrato                       Int?
+  estudia_clei                  Boolean?
+  parceras                      parceras  @relation(fields: [parcera_documento], references: [documento], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model catalogo_items {
+  id         Int      @id @default(autoincrement())
+  catalogo   String   @db.VarChar(50)
+  codigo     String   @db.VarChar(60)
+  etiqueta   String   @db.VarChar(200)
+  color      String?  @db.VarChar(20)
+  orden      Int      @default(0)
+  activo     Boolean  @default(true)
+  created_at DateTime @default(now()) @db.Timestamptz(6)
+  updated_at DateTime @default(now()) @db.Timestamptz(6)
+
+  @@unique([catalogo, codigo], map: "uq_catalogo_items_codigo")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model oportunidades {
+  id                BigInt    @id @default(autoincrement())
+  parcera_documento String    @db.VarChar(20)
+  tipo_oportunidad  String    @db.VarChar(50)
+  descripcion       String
+  estado            String    @default("pendiente") @db.VarChar(20)
+  origen            String?
+  fecha_registro    DateTime  @default(dbgenerated("CURRENT_DATE")) @db.Date
+  fecha_cierre      DateTime? @db.Date
+  created_at        DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at        DateTime  @default(now()) @db.Timestamptz(6)
+  parceras          parceras  @relation(fields: [parcera_documento], references: [documento], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([estado], map: "idx_oportunidades_estado")
+  @@index([parcera_documento], map: "idx_oportunidades_parcera_documento")
+  @@index([tipo_oportunidad], map: "idx_oportunidades_tipo")
+}
+
+model parceras {
+  documento            String           @id @db.VarChar(20)
+  tipo_documento       String           @default("CC") @db.VarChar(20)
+  psicologo_documento  String           @db.VarChar(20)
+  nombre_completo      String           @db.VarChar(200)
+  edad                 Int?
+  fecha_nacimiento     DateTime?        @db.Date
+  genero               String?          @db.VarChar(20)
+  telefono             String?          @db.VarChar(20)
+  telefono_emergencia  String?          @db.VarChar(20)
+  nacionalidad         String?          @db.VarChar(50)
+  direccion            String?
+  barrio               String?          @db.VarChar(100)
+  comuna               String?          @db.VarChar(100)
+  sector               String?          @db.VarChar(100)
+  numero_hijos         Int              @default(0)
+  parcera_referente    String?          @db.VarChar(200)
+  correo               String?          @db.VarChar(100)
+  escolaridad          String?          @db.VarChar(100)
+  emprendimiento       String?
+  oportunidad_acercada String?
+  created_at           DateTime         @default(now()) @db.Timestamptz(6)
+  updated_at           DateTime         @default(now()) @db.Timestamptz(6)
+  archivada_at         DateTime?        @db.Timestamptz(6)
+  caracterizacion      caracterizacion?
+  oportunidades        oportunidades[]
+  psicologos           psicologos       @relation(fields: [psicologo_documento], references: [documento], onUpdate: NoAction)
+  seguimientos         seguimientos[]
+
+  @@index([nombre_completo], map: "idx_parceras_nombre")
+  @@index([psicologo_documento], map: "idx_parceras_psicologo_documento")
+}
+
+model psicologos {
+  documento      String     @id @db.VarChar(20)
+  tipo_documento String     @default("CC") @db.VarChar(20)
+  usuario_id     BigInt     @unique
+  telefono       String?    @db.VarChar(20)
+  especialidad   String?    @db.VarChar(100)
+  created_at     DateTime   @default(now()) @db.Timestamptz(6)
+  updated_at     DateTime   @default(now()) @db.Timestamptz(6)
+  parceras       parceras[]
+  usuarios       usuarios   @relation(fields: [usuario_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model seguimiento_evidencias {
+  id              BigInt       @id @default(autoincrement())
+  seguimiento_id  BigInt
+  ruta_archivo    String       @db.VarChar(500)
+  nombre_original String       @db.VarChar(255)
+  tipo_mime       String?      @db.VarChar(100)
+  tamanio_bytes   BigInt?
+  created_at      DateTime     @default(now()) @db.Timestamptz(6)
+  seguimientos    seguimientos @relation(fields: [seguimiento_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([seguimiento_id], map: "idx_evidencias_seguimiento_id")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model seguimientos {
+  id                            BigInt                   @id @default(autoincrement())
+  parcera_documento             String                   @db.VarChar(20)
+  profesional_psicosocial       String?                  @db.VarChar(200)
+  fecha_acompanamiento          DateTime                 @default(dbgenerated("CURRENT_DATE")) @db.Date
+  duracion_minutos              Int?
+  familia_sin_comida_30dias     Boolean                  @default(false)
+  violencia_intrafamiliar       Boolean                  @default(false)
+  violencia_sexual              Boolean                  @default(false)
+  consumo_sustancias            Boolean                  @default(false)
+  autolesiones_conducta_suicida Boolean                  @default(false)
+  amenazas                      Boolean                  @default(false)
+  tendencias_depresivas         Boolean                  @default(false)
+  tendencias_ansiosas           Boolean                  @default(false)
+  ninguna                       Boolean                  @default(false)
+  created_at                    DateTime                 @default(now()) @db.Timestamptz(6)
+  updated_at                    DateTime                 @default(now()) @db.Timestamptz(6)
+  seguimiento_evidencias        seguimiento_evidencias[]
+  parceras                      parceras                 @relation(fields: [parcera_documento], references: [documento], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([parcera_documento], map: "idx_seguimientos_parcera_documento")
+  @@index([parcera_documento, fecha_acompanamiento], map: "idx_seguimientos_parcera_fecha")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model usuarios {
+  id              BigInt      @id @default(autoincrement())
+  email           String      @unique @db.VarChar(150)
+  nombre_completo String      @db.VarChar(200)
+  password_hash   String      @db.VarChar(255)
+  rol             String      @db.VarChar(20)
+  created_at      DateTime    @default(now()) @db.Timestamptz(6)
+  updated_at      DateTime    @default(now()) @db.Timestamptz(6)
+  psicologos      psicologos?
+
+  @@index([rol], map: "idx_usuarios_rol")
+}
