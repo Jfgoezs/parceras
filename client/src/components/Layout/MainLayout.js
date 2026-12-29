@@ -1,0 +1,144 @@
+import React from 'react';
+import { Outlet, useNavigate } from 'react-router-dom';
+import { Layout, Typography, Space, Dropdown, Avatar } from 'antd';
+import { 
+  UserOutlined,
+  LogoutOutlined
+} from '@ant-design/icons';
+import { authService } from '../../services/auth';
+import './MainLayout.css';
+
+const { Header, Content } = Layout;
+const { Title } = Typography;
+
+const MainLayout = () => {
+  const navigate = useNavigate();
+  const user = authService.getCurrentUser();
+
+  const userMenuItems = [
+    {
+      key: 'logout',
+      icon: <LogoutOutlined />,
+      label: 'Cerrar Sesión',
+      onClick: () => authService.logout()
+    }
+  ];
+
+  return (
+    <Layout style={{ minHeight: '100vh', background: '#f0f2f5' }}>
+      {/* Header simplificado y corregido */}
+      <Header 
+        style={{ 
+          background: '#ffffff',
+          boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
+          padding: '0 24px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between', // ✅ Esto separa los elementos
+          borderBottom: '1px solid #f0f0f0',
+          height: '64px',
+          lineHeight: '64px'
+        }}
+      >
+        {/* Parte izquierda: PARCERAS centrado visualmente */}
+        <div style={{ 
+          position: 'absolute', // ✅ Posición absoluta para centrar exactamente
+          left: '50%',
+          transform: 'translateX(-50%)'
+        }}>
+          <Title 
+            level={3} 
+            style={{ 
+              margin: 0,
+              color: '#db75ac',
+              fontWeight: 600,
+              cursor: 'pointer',
+              userSelect: 'none',
+              lineHeight: '64px' // ✅ Misma altura que el header
+            }}
+            onClick={() => navigate('/dashboard')}
+          >
+            PARCERAS
+          </Title>
+        </div>
+
+        {/* Parte derecha: Usuario en una sola línea */}
+        <Space 
+          size="middle" 
+          style={{ 
+            marginLeft: 'auto', // ✅ Empuja a la derecha
+            display: 'flex',
+            alignItems: 'center'
+          }}
+        >
+          <div style={{ 
+            textAlign: 'right',
+            lineHeight: '1.2', // ✅ Line-height más pequeño
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center'
+          }}>
+            <div style={{ 
+              fontSize: '12px', 
+              color: '#8c8c8c',
+              whiteSpace: 'nowrap' // ✅ Evita salto de línea
+            }}>
+              Bienvenid{user?.genero === 'F' ? 'a' : 'o'},
+            </div>
+            <div style={{ 
+              fontSize: '14px', 
+              fontWeight: 500,
+              whiteSpace: 'nowrap', // ✅ Evita salto de línea
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+              maxWidth: '150px' // ✅ Ancho máximo para nombres largos
+            }}>
+              {user?.nombre_completo || 'Usuario'}
+            </div>
+          </div>
+          
+          <Dropdown 
+            menu={{ items: userMenuItems }} 
+            placement="bottomRight"
+            trigger={['click']}
+          >
+            <Avatar 
+              size="default" 
+              icon={<UserOutlined />}
+              style={{ 
+                backgroundColor: '#db75ac',
+                cursor: 'pointer',
+                border: '2px solid #ffffff',
+                boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
+                flexShrink: 0 // ✅ Evita que se encoja
+              }}
+            />
+          </Dropdown>
+        </Space>
+      </Header>
+
+      {/* Contenido principal */}
+      <Content
+        style={{
+          margin: '24px',
+          padding: 0,
+          minHeight: 'calc(100vh - 112px)'
+        }}
+      >
+        <div
+          style={{
+            padding: '24px',
+            background: '#ffffff',
+            borderRadius: '8px',
+            minHeight: '100%',
+            boxShadow: '0 2px 8px rgba(0,0,0,0.06)'
+          }}
+        >
+          <Outlet />
+        </div>
+      </Content>
+    </Layout>
+  );
+};
+
+export default MainLayout;

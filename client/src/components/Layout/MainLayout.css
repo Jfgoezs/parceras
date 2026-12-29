@@ -1,0 +1,128 @@
+/* Estilos para el layout simplificado */
+
+/* Animación suave para hover */
+.ant-typography:hover {
+  opacity: 0.8;
+  transition: opacity 0.3s;
+}
+
+/* Estilos para el avatar con efecto hover */
+.ant-avatar {
+  transition: all 0.3s ease;
+}
+
+.ant-avatar:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(219, 117, 172, 0.3);
+}
+
+/* Estilos para el contenido */
+.site-content {
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Estilos para tarjetas clickeables */
+.stats-card {
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border: 1px solid transparent;
+}
+
+.stats-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  border-color: rgba(219, 117, 172, 0.2);
+}
+
+/* Estilos para botones */
+.ant-btn-primary {
+  background: linear-gradient(135deg, #db75ac, #c05a90);
+  border: none;
+  box-shadow: 0 2px 6px rgba(219, 117, 172, 0.3);
+}
+
+.ant-btn-primary:hover {
+  background: linear-gradient(135deg, #c05a90, #a9427a);
+  box-shadow: 0 4px 12px rgba(219, 117, 172, 0.4);
+}
+
+/* Estilos para inputs de búsqueda */
+.ant-input-search .ant-input:hover,
+.ant-input-search .ant-input:focus {
+  border-color: #db75ac;
+}
+
+.ant-input-search-button {
+  background: #db75ac;
+  border-color: #db75ac;
+}
+
+.ant-input-search-button:hover {
+  background: #c05a90;
+  border-color: #c05a90;
+}
+
+/* Estilos para tablas */
+.ant-table {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ant-table-thead > tr > th {
+  background: linear-gradient(135deg, #fafafa, #f5f5f5);
+  font-weight: 600;
+  color: #595959;
+}
+
+.ant-table-tbody > tr:hover > td {
+  background-color: #fafafa !important;
+}
+
+/* Estilos para tags */
+.ant-tag {
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+/* Estilos para modales */
+.ant-modal-header {
+  background: linear-gradient(135deg, #fafafa, #f5f5f5);
+  border-radius: 8px 8px 0 0;
+}
+
+.ant-modal-title {
+  color: #db75ac;
+  font-weight: 600;
+}
+
+/* Estilos para el menú desplegable de usuario */
+.ant-dropdown-menu {
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.ant-dropdown-menu-item:hover {
+  background-color: rgba(219, 117, 172, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .ant-layout-header {
+    padding: 0 16px;
+  }
+  
+  .site-content {
+    margin: 16px;
+    padding: 16px;
+  }
+}
