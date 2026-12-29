@@ -56,7 +56,7 @@ export async function getDashboard(req, res) {
     alertas: alertas(activas, ultimos, fechaHoy),
     graficas: {
       meses: porMes(delPeriodo, fechaHoy),
-      riesgos: porRiesgo(delPeriodo),
+      riesgos: porRiesgo(delPeriodo, fechaHoy),
       comunas: comunas.map((c) => ({ comuna: c.comuna, total: c._count })).sort((a, b) => b.total - a.total),
       estados: estados.map((e) => ({ estado: e.estado, total: e._count })),
     },

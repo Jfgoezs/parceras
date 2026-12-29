@@ -56,9 +56,9 @@ const Evento = ({ evento: { tipo, fecha: dia, dato } }) => {
 };
 
 const ICONOS = {
-  registro: <UserAddOutlined style={{ color: '#c05a90' }} />,
-  seguimiento: <CalendarOutlined style={{ color: '#1677ff' }} />,
-  oportunidad: <GiftOutlined style={{ color: '#d48806' }} />,
+  registro: <UserAddOutlined style={{ color: 'var(--vino)' }} />,
+  seguimiento: <CalendarOutlined style={{ color: 'var(--rosa)' }} />,
+  oportunidad: <GiftOutlined style={{ color: '#b97a00' }} />,
   cierre: <GiftOutlined style={{ color: '#389e0d' }} />,
 };
 

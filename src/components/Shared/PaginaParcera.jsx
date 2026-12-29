@@ -16,8 +16,8 @@ const PaginaParcera = ({ seccion, titulo, icono, descripcion, seleccion, resumen
     return (
       <div>
         <div style={{ marginBottom: '24px' }}>
-          <Button icon={<ArrowLeftOutlined />} onClick={() => navigate('/dashboard')}>Volver al Dashboard</Button>
-          <Title level={3} style={{ margin: '16px 0 0 0' }}>{icono} {titulo}</Title>
+          <Button icon={<ArrowLeftOutlined />} onClick={() => navigate('/dashboard')}>Volver al inicio</Button>
+          <Title level={3} style={{ margin: '16px 0 0 0' }}><span style={{ color: 'var(--rosa)' }}>{icono}</span> {titulo}</Title>
           <Text type="secondary">Selecciona una parcera para {descripcion}</Text>
         </div>
         <Card>
@@ -42,7 +42,7 @@ const PaginaParcera = ({ seccion, titulo, icono, descripcion, seleccion, resumen
           <Button icon={<ArrowLeftOutlined />} onClick={() => navigate(`/${seccion}`)}>Cambiar Parcera</Button>
           <Button icon={<TeamOutlined />} onClick={() => navigate('/parceras')}>Ver todas las Parceras</Button>
         </Space>
-        <Title level={3} style={{ margin: '16px 0 0 0' }}>{icono} {titulo} - {parcera?.nombre_completo ?? 'Cargando...'}</Title>
+        <Title level={3} style={{ margin: '16px 0 0 0' }}><span style={{ color: 'var(--rosa)' }}>{icono}</span> {titulo} - {parcera?.nombre_completo ?? 'Cargando...'}</Title>
         <Text type="secondary">Documento: {documento}{resumen && ` | ${resumen}`}</Text>
       </div>
       <Card>
@@ -56,7 +56,7 @@ const PaginaParcera = ({ seccion, titulo, icono, descripcion, seleccion, resumen
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div>
                     <Text strong>{parcera.nombre_completo}{parcera.archivada_at && ' (archivada: solo lectura)'}</Text>
-                    <div style={{ fontSize: '12px', color: '#595959' }}>
+                    <div style={{ fontSize: '12px', color: 'var(--vino-suave)' }}>
                       Edad: {parcera.edad ?? 'N/A'} | Comuna: {etiqueta('comuna', parcera.comuna) ?? 'N/A'} | Teléfono: {parcera.telefono ?? 'N/A'} | Psicólogo: {parcera.psicologo_nombre}
                     </div>
                   </div>

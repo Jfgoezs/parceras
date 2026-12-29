@@ -21,6 +21,7 @@
   },
   "dependencies": {
     "@ant-design/icons": "^6.3.4",
+    "@fontsource-variable/rethink-sans": "^6.0.0",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "@vercel/blob": "^3.0.1",

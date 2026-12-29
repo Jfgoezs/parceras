@@ -93,6 +93,6 @@ export function calcularEdad(fecha, hoy = new Date()) {
 
 /** Cuentas públicas de la demo, de solo lectura. Se muestran en el login y las crea prisma/seed-visitantes.js. */
 export const ACCESOS_DEMO = [
-  { usuario: 'admin', clave: 'admin', rol: 'ADMIN', nombre: 'Admin Demo', descripcion: 'Administrador' },
-  { usuario: 'user', clave: 'user', rol: 'PSICOLOGO', nombre: 'Usuario Demo', descripcion: 'Usuario (psicólogo)' },
+  { usuario: 'admin', clave: 'admin', rol: 'ADMIN', nombre: 'Admin Demo', descripcion: 'Administración', detalle: 'Todo el programa' },
+  { usuario: 'user', clave: 'user', rol: 'PSICOLOGO', nombre: 'Usuario Demo', descripcion: 'Psicología', detalle: 'Solo sus parceras asignadas' },
 ];

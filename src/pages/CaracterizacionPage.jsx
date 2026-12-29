@@ -143,7 +143,7 @@ const CaracterizacionPage = () => {
     <PaginaParcera
       seccion="caracterizacion"
       titulo="Caracterización"
-      icono={<UserOutlined style={{ color: '#db75ac' }} />}
+      icono={<UserOutlined />}
       descripcion="ver o editar su caracterización"
       seleccion={seleccion}
       extra={<Tag color={guardada ? 'success' : 'warning'}>{guardada ? 'Caracterización existente' : 'Nueva caracterización'}</Tag>}

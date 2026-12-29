@@ -138,7 +138,7 @@ const OportunidadesPage = () => {
     <PaginaParcera
       seccion="oportunidades"
       titulo="Oportunidades"
-      icono={<GiftOutlined style={{ color: '#faad14' }} />}
+      icono={<GiftOutlined />}
       descripcion="ver o crear oportunidades"
       seleccion={seleccion}
       resumen={`Total oportunidades: ${oportunidades.length}`}

@@ -198,7 +198,7 @@ const SeguimientosPage = () => {
     <PaginaParcera
       seccion="seguimientos"
       titulo="Seguimientos"
-      icono={<CalendarOutlined style={{ color: '#1890ff' }} />}
+      icono={<CalendarOutlined />}
       descripcion="ver o crear seguimientos"
       seleccion={seleccion}
       resumen={`Total seguimientos: ${seguimientos.length}`}

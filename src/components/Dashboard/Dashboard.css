@@ -1,0 +1,370 @@
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 1.25rem;
+}
+
+.panel h1,
+.panel h2 {
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.tarjeta {
+  background: #fff;
+  border-radius: 24px;
+  padding: 1.5rem;
+}
+
+.tarjeta h2 {
+  font-size: 1.25rem;
+}
+
+.nota {
+  color: var(--vino-suave);
+  font-size: 0.925rem;
+  margin: 0.25rem 0 1.25rem;
+}
+
+.pila {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.pila > :last-child {
+  flex: 1;
+}
+
+/* Lo primero que se ve: cuántas parceras necesitan atención */
+.destacado {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  background: var(--rosa);
+  border-radius: 28px;
+  padding: 1.75rem 2rem;
+}
+
+.destacado h1 {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: clamp(1.5rem, 1rem + 1.6vw, 2.25rem);
+}
+
+.destacado h1 span {
+  color: var(--crema);
+  font-size: clamp(5rem, 3rem + 6vw, 8.5rem);
+  letter-spacing: -0.06em;
+  line-height: 0.8;
+}
+
+.destacado ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  list-style: none;
+}
+
+.destacado button {
+  font: inherit;
+  font-weight: 500;
+  color: var(--vino);
+  background: var(--crema);
+  border: 0;
+  border-radius: 99px;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  cursor: pointer;
+}
+
+.destacado button:hover {
+  background: #fff;
+}
+
+.destacado button[aria-pressed='true'] {
+  background: var(--vino);
+  color: var(--crema);
+}
+
+.cifras {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.cifras a {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: #fff;
+  color: var(--vino);
+  border: 1px solid transparent;
+  border-radius: 24px;
+  padding: 1.1rem 1.25rem;
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+
+.cifras a:hover {
+  border-color: var(--rosa);
+}
+
+.cifras strong {
+  display: block;
+  font-size: 2.5rem;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.cifras span {
+  font-weight: 500;
+}
+
+.cifras small {
+  display: block;
+  color: var(--vino-suave);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.alertas,
+.actividad {
+  list-style: none;
+}
+
+.alertas a,
+.actividad a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--vino);
+  border-radius: 16px;
+  margin-inline: -0.75rem;
+  padding: 0.75rem;
+  text-decoration: none;
+}
+
+.alertas a:hover,
+.actividad a:hover {
+  background: var(--crema);
+}
+
+.iniciales {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--rosa-suave);
+  font-weight: 700;
+}
+
+.alertas .datos {
+  flex: 1;
+  min-width: 0;
+}
+
+.alertas .riesgos {
+  color: var(--alerta);
+  font-size: 0.925rem;
+}
+
+.plazo {
+  flex: none;
+  color: var(--vino-suave);
+  font-size: 0.925rem;
+}
+
+.plazo.vencido {
+  background: #fdebc8;
+  color: #5b3a00;
+  border-radius: 99px;
+  padding: 0.2rem 0.75rem;
+}
+
+.actividad a {
+  justify-content: space-between;
+  padding-block: 0.55rem;
+}
+
+.actividad small {
+  display: block;
+  color: var(--vino-suave);
+  font-size: 0.9rem;
+}
+
+.actividad time {
+  flex: none;
+  color: var(--vino-suave);
+  font-size: 0.9rem;
+}
+
+.grafica {
+  list-style: none;
+}
+
+.barras {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.barras li {
+  display: grid;
+  grid-template-columns: minmax(6rem, 38%) 1fr;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.barras .pista {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.barras .marca {
+  height: 0.85rem;
+  min-width: 2px;
+  border-radius: 99px;
+  background: var(--rosa);
+}
+
+.columnas {
+  display: flex;
+  gap: 0.6rem;
+  height: 13rem;
+  margin-bottom: 1.75rem;
+}
+
+.columnas li {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.columnas .marca {
+  width: 100%;
+  min-height: 2px;
+  border-radius: 12px;
+  background: var(--rosa);
+}
+
+/* El mes en curso va rayado: su cifra todavía va a crecer */
+.columnas li:last-child .marca {
+  background: repeating-linear-gradient(-45deg, var(--rosa) 0 4px, var(--rosa-suave) 4px 9px);
+}
+
+.columnas .valor {
+  margin-bottom: 0.3rem;
+}
+
+.columnas .mes {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  color: var(--vino-suave);
+}
+
+.grafica .valor {
+  font-weight: 700;
+}
+
+.reparto {
+  display: flex;
+  gap: 4px;
+  height: 2.25rem;
+  margin: 1.1rem 0 1rem;
+}
+
+.reparto span {
+  border-radius: 10px;
+}
+
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  list-style: none;
+}
+
+.leyenda i {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  margin-right: 0.45rem;
+}
+
+.mapa table {
+  width: 100%;
+  border-spacing: 4px;
+  margin-inline: -4px;
+}
+
+.mapa th {
+  color: var(--vino-suave);
+  font-weight: 500;
+  font-size: 0.925rem;
+}
+
+.mapa tbody th {
+  color: var(--vino);
+  font-size: inherit;
+  text-align: left;
+  padding-right: 0.75rem;
+}
+
+.mapa td {
+  width: 11%;
+  height: 3.1rem;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: 600;
+}
+
+@media (max-width: 64rem) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 36rem) {
+  .mapa table {
+    border-spacing: 2px;
+    font-size: 0.9rem;
+  }
+
+  .mapa tbody th {
+    padding-right: 0.25rem;
+  }
+
+  .destacado {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .tarjeta {
+    padding: 1.25rem;
+  }
+
+  .cifras {
+    gap: 0.75rem;
+  }
+
+  .alertas a {
+    flex-wrap: wrap;
+  }
+
+  .alertas .datos {
+    flex-basis: calc(100% - 3.75rem);
+  }
+
+  .plazo {
+    margin-left: 3.75rem;
+  }
+}

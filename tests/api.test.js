@@ -230,7 +230,8 @@ describe('administración', () => {
     expect(body.alertas[0].riesgos).toEqual(['amenazas', 'tendencias_ansiosas']);
     expect(body.alertas[1].sin_seguimientos).toBe(true);
     expect(body.graficas.meses).toHaveLength(6);
-    expect(body.graficas.riesgos[0]).toEqual({ campo: 'amenazas', total: 2 });
+    expect(body.graficas.riesgos[0]).toMatchObject({ campo: 'amenazas', total: 2, meses: expect.any(Array) });
+    expect(body.graficas.riesgos[0].meses.reduce((suma, n) => suma + n, 0)).toBe(2);
     expect(body.graficas.comunas).toEqual([{ comuna: '01', total: 5 }]);
   });
   it('el cron de la demo exige su clave y solo mueve los datos ficticios', async () => {

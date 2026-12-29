@@ -4,6 +4,7 @@ import esES from 'antd/locale/es_ES';
 import dayjs from 'dayjs';
 import 'dayjs/locale/es';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import '@fontsource-variable/rethink-sans';
 import './App.css';
 import PrivateRoute from './components/Layout/PrivateRoute';
 import LoginPage from './pages/LoginPage';
@@ -20,11 +21,39 @@ const CatalogosPage = lazy(() => import('./pages/CatalogosPage'));
 
 dayjs.locale('es');
 
+// Mismos colores que index.css: aquí van en hexadecimal porque Ant Design calcula variantes con ellos
+const VINO = '#330716';
+const ROSA = '#d9346a';
 const theme = {
   token: {
-    colorPrimary: '#db75ac',
-    borderRadius: 6,
-    colorBgContainer: '#ffffff',
+    colorPrimary: ROSA,
+    colorLink: '#c02259',
+    colorText: VINO,
+    colorTextBase: VINO,
+    colorTextSecondary: '#79525f',
+    colorTextTertiary: '#79525f',
+    colorTextDescription: '#79525f',
+    colorTextPlaceholder: '#8a6774',
+    colorBorder: '#e6c9d1',
+    colorBorderSecondary: '#f3dfe4',
+    colorBgLayout: '#fff4f5',
+    colorError: '#b3173a',
+    colorErrorBg: '#fdeaee',
+    colorErrorBorder: '#efb3c0',
+    colorSuccess: '#2f7d4f',
+    colorInfoBg: '#fff4f5',
+    colorInfoBorder: '#f3dfe4',
+    colorInfo: ROSA,
+    fontFamily: "'Rethink Sans Variable', system-ui, sans-serif",
+    fontSize: 15,
+    borderRadius: 12,
+    borderRadiusLG: 14,
+  },
+  components: {
+    Button: { colorPrimary: VINO, colorPrimaryHover: '#5a1730', colorPrimaryActive: '#1f040d', primaryShadow: 'none', defaultShadow: 'none', borderRadius: 99, borderRadiusLG: 99, borderRadiusSM: 99, fontWeight: 600 },
+    Card: { borderRadiusLG: 20, headerFontSize: 18 },
+    Table: { headerBg: '#fff', headerSplitColor: 'transparent', rowHoverBg: '#fff8f9' },
+    Modal: { borderRadiusLG: 24, titleFontSize: 20 },
   },
 };
 

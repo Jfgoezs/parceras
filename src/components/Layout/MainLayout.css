@@ -1,135 +1,202 @@
-/* Estilos para el layout simplificado */
-
-/* Animación suave para hover */
-.ant-typography:hover {
-  opacity: 0.8;
-  transition: opacity 0.3s;
+.marco {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 1.5rem;
+  min-height: 100vh;
+  padding: 1rem 1.5rem 2rem 1rem;
 }
 
-/* Estilos para el avatar con efecto hover */
-.ant-avatar {
-  transition: all 0.3s ease;
+/* Manchas de color fijas: son lo que se ve a través del vidrio */
+.marco::before,
+.marco::after {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  border-radius: 50%;
 }
 
-.ant-avatar:hover {
-  transform: scale(1.05);
-  box-shadow: 0 4px 12px rgba(219, 117, 172, 0.3);
+.marco::before {
+  width: 34rem;
+  height: 34rem;
+  left: -16rem;
+  bottom: -9rem;
+  background: radial-gradient(closest-side, #f47fa3 30%, transparent);
 }
 
-/* Estilos para el contenido */
-.site-content {
-  animation: fadeIn 0.5s ease;
+.marco::after {
+  width: 38rem;
+  height: 38rem;
+  right: -14rem;
+  top: -26rem;
+  background: radial-gradient(closest-side, #f9a0ba 30%, transparent);
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.lateral {
+  position: sticky;
+  top: 1rem;
+  align-self: start;
+  height: calc(100vh - 2rem);
+  border-radius: 28px;
+  padding: 1.5rem 0.85rem 1rem;
 }
 
-/* Estilos para tarjetas clickeables */
-.stats-card {
-  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  border: 1px solid transparent;
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  height: 100%;
 }
 
-.stats-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-  border-color: rgba(219, 117, 172, 0.2);
+.marca {
+  color: var(--vino);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  text-decoration: none;
 }
 
-/* Estilos para botones */
-.ant-btn-primary {
-  background: linear-gradient(135deg, #db75ac, #c05a90);
-  border: none;
-  box-shadow: 0 2px 6px rgba(219, 117, 172, 0.3);
+.menu .marca {
+  padding: 0 0.85rem 1.5rem;
 }
 
-.ant-btn-primary:hover {
-  background: linear-gradient(135deg, #c05a90, #a9427a);
-  box-shadow: 0 4px 12px rgba(219, 117, 172, 0.4);
+.menu .marca:hover,
+.barra .marca:hover {
+  color: var(--rosa-texto);
 }
 
-/* Estilos para inputs de búsqueda */
-.ant-input-search .ant-input:hover,
-.ant-input-search .ant-input:focus {
-  border-color: #db75ac;
-}
-
-.ant-input-search-button {
-  background: #db75ac;
-  border-color: #db75ac;
-}
-
-.ant-input-search-button:hover {
-  background: #c05a90;
-  border-color: #c05a90;
-}
-
-/* Estilos para tablas */
-.ant-table {
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-.ant-table-thead > tr > th {
-  background: linear-gradient(135deg, #fafafa, #f5f5f5);
-  font-weight: 600;
-  color: #595959;
-}
-
-.ant-table-tbody > tr:hover > td {
-  background-color: #fafafa !important;
-}
-
-/* Estilos para tags */
-.ant-tag {
-  border-radius: 12px;
+.menu > a:not(.marca) {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  color: var(--vino);
+  border-radius: 99px;
+  padding: 0 0.95rem;
   font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.15s;
 }
 
-/* Estilos para modales */
-.ant-modal-header {
-  background: linear-gradient(135deg, #fafafa, #f5f5f5);
-  border-radius: 8px 8px 0 0;
+.menu > a:not(.marca):hover {
+  background: rgb(255 255 255 / 0.75);
 }
 
-.ant-modal-title {
-  color: #db75ac;
-  font-weight: 600;
+.menu > a.active:not(.marca) {
+  background: var(--vino);
+  color: var(--crema);
 }
 
-/* Estilos para el menú desplegable de usuario */
-.ant-dropdown-menu {
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+.menu h2 {
+  color: var(--vino-suave);
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 1.1rem 0.95rem 0.3rem;
 }
 
-.ant-dropdown-menu-item:hover {
-  background-color: rgba(219, 117, 172, 0.1);
+.menu-cuenta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding: 0.75rem 0.25rem 0 0.95rem;
+  line-height: 1.3;
 }
 
-/* Responsive */
-@media (max-width: 576px) {
-  /* !important: el elemento define display en línea */
-  .nombre-usuario {
-    display: none !important;
+.menu-cuenta p {
+  color: var(--vino-suave);
+  font-size: 0.875rem;
+}
+
+.barra {
+  position: sticky;
+  z-index: 10;
+  top: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 99px;
+  margin-bottom: 1.75rem;
+  padding: 0.5rem;
+}
+
+.barra .buscador {
+  flex: 1;
+  max-width: 26rem;
+  border-radius: 99px;
+}
+
+.aviso {
+  color: var(--vino-suave);
+  font-size: 0.925rem;
+}
+
+.contenido > .aviso {
+  display: none;
+}
+
+.barra .aviso {
+  margin-left: auto;
+  padding-inline: 0.5rem;
+}
+
+.barra .aviso + .ant-btn {
+  margin-left: 0;
+}
+
+.barra > .ant-btn:last-child {
+  margin-left: auto;
+}
+
+.abrir-menu,
+.barra .marca {
+  display: none;
+}
+
+.contenido {
+  max-width: 84rem;
+  margin: 0 auto;
+}
+
+@media (max-width: 64rem) {
+  .marco {
+    display: block;
+    padding: 0.75rem 0.75rem 2rem;
+  }
+
+  .lateral {
+    display: none;
+  }
+
+  .barra {
+    top: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .abrir-menu {
+    display: inline-flex;
   }
 }
 
-@media (max-width: 768px) {
-  .ant-layout-header {
-    padding: 0 16px;
+@media (max-width: 48rem) {
+  .barra .marca {
+    display: block;
+    font-size: 1.4rem;
   }
-  
-  .site-content {
-    margin: 16px;
-    padding: 16px;
+
+  .contenido > .aviso {
+    display: block;
+    margin: -0.5rem 0 1rem;
+    text-align: center;
+  }
+
+  .barra .buscador,
+  .barra .aviso {
+    display: none;
+  }
+
+  .barra > .ant-btn:last-child {
+    margin-left: auto;
   }
 }

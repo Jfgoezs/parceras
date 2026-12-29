@@ -17,7 +17,7 @@ Son cuentas de solo lectura y todos los datos son ficticios.
 
 ## Qué hace
 
-- **Panel:** alertas por riesgos o falta de seguimiento, seguimientos por mes, factores de riesgo, comunas y estado de las oportunidades.
+- **Panel:** alertas por riesgos o falta de seguimiento, seguimientos por mes, factores de riesgo mes a mes, comunas y estado de las oportunidades.
 - **Ficha de cada parcera:** datos, caracterización y línea de tiempo en una sola página, con exportación a PDF.
 - **Caracterización:** 68 preguntas en 6 pasos, con preguntas que aparecen según las respuestas.
 - **Seguimientos:** factores de riesgo y archivos de evidencia privados.

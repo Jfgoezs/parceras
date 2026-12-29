@@ -12,18 +12,26 @@ export function inicioDePanel(hoy) {
   return new Date(Date.UTC(anio, mes - MESES, 1));
 }
 
-/** Seguimientos de cada mes, incluidos los meses en cero. */
-export function porMes(seguimientos, hoy) {
+/** Los meses que muestra el panel, como 'AAAA-MM', del más antiguo al actual. */
+function mesesDePanel(hoy) {
   const inicio = inicioDePanel(hoy);
-  const meses = Array.from({ length: MESES }, (_, i) => new Date(Date.UTC(inicio.getUTCFullYear(), inicio.getUTCMonth() + i, 1)).toISOString().slice(0, 7));
-  return meses.map((mes) => ({ mes, total: seguimientos.filter((s) => aDia(s.fecha_acompanamiento).startsWith(mes)).length }));
+  return Array.from({ length: MESES }, (_, i) => new Date(Date.UTC(inicio.getUTCFullYear(), inicio.getUTCMonth() + i, 1)).toISOString().slice(0, 7));
 }
+const delMes = (seguimientos, mes) => seguimientos.filter((s) => aDia(s.fecha_acompanamiento).startsWith(mes));
 
-/** Parceras distintas en las que se registró cada riesgo, de mayor a menor. */
-export const porRiesgo = (seguimientos) =>
-  RIESGOS.map(({ campo }) => ({ campo, total: new Set(seguimientos.filter((s) => s[campo]).map((s) => s.parcera_documento)).size }))
+/** Seguimientos de cada mes, incluidos los meses en cero. */
+export const porMes = (seguimientos, hoy) => mesesDePanel(hoy).map((mes) => ({ mes, total: delMes(seguimientos, mes).length }));
+
+/** Parceras distintas con cada riesgo, en todo el periodo y mes a mes; primero el riesgo más frecuente. */
+export function porRiesgo(seguimientos, hoy) {
+  const parceras = (lista) => new Set(lista.map((s) => s.parcera_documento)).size;
+  return RIESGOS.map(({ campo }) => {
+    const conRiesgo = seguimientos.filter((s) => s[campo]);
+    return { campo, total: parceras(conRiesgo), meses: mesesDePanel(hoy).map((mes) => parceras(delMes(conRiesgo, mes))) };
+  })
     .filter((r) => r.total)
     .sort((a, b) => b.total - a.total);
+}
 
 /**
  * Parceras que requieren atención: su último seguimiento registró riesgos o llevan demasiado tiempo sin uno.

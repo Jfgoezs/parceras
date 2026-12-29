@@ -1,119 +1,65 @@
 import { useState } from 'react';
-import { Alert, Form, Input, Button, Card, Typography, message } from 'antd';
-import { UserOutlined, LockOutlined } from '@ant-design/icons';
+import { ArrowRightOutlined } from '@ant-design/icons';
+import { Button, Form, Input, Popover, message } from 'antd';
 import { useNavigate } from 'react-router-dom';
 import { ACCESOS_DEMO } from '../../../shared/dominio';
 import { authAPI, mensajeError } from '../../services/api';
 import { authService } from '../../services/auth';
 import './LoginForm.css';
 
-const { Text, Title } = Typography;
-
 const LoginForm = () => {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  const onFinish = async (values) => {
+  const entrar = async (credenciales) => {
     setLoading(true);
     try {
-      const response = await authAPI.login(values);
-      const { token, user } = response.data;
-      
-      authService.saveSession(token, user);
-      message.success('Inicio de sesión exitoso');
-      
+      const { data } = await authAPI.login(credenciales);
+      authService.saveSession(data.token, data.user);
       navigate('/dashboard', { replace: true });
     } catch (error) {
       message.error(mensajeError(error, 'Error al iniciar sesión. Intenta de nuevo.'));
-    } finally {
       setLoading(false);
     }
   };
 
-  return (
-    <div className="login-container">
-      <Card className="login-card">
-        <div className="login-header">
-          <Title level={2} style={{ color: '#db75ac', marginBottom: '8px' }}>
-            PARCERAS
-          </Title>
-          <p style={{ color: '#8c8c8c', marginBottom: '32px' }}>
-            Sistema de Gestión de Acompañamiento Psicosocial
-          </p>
-        </div>
-        
-        <Form
-          name="login"
-          onFinish={onFinish}
-          size="large"
-        >
-          <Form.Item
-            name="email"
-            rules={[
-              { required: true, whitespace: true, message: 'Por favor ingresa tu usuario o email' }
-            ]}
-          >
-            <Input
-              prefix={<UserOutlined />}
-              placeholder="Usuario o email"
-              aria-label="Usuario o email"
-              autoComplete="username"
-              disabled={loading}
-            />
-          </Form.Item>
-
-          <Form.Item
-            name="password"
-            rules={[
-              { required: true, message: 'Por favor ingresa tu contraseña' }
-            ]}
-          >
-            <Input.Password
-              prefix={<LockOutlined />}
-              placeholder="Contraseña"
-              aria-label="Contraseña"
-              autoComplete="current-password"
-              disabled={loading}
-            />
-          </Form.Item>
-
-          <Form.Item>
-            <Button
-              type="primary"
-              htmlType="submit"
-              block
-              loading={loading}
-              style={{ height: '48px' }}
-            >
-              Iniciar Sesión
-            </Button>
-          </Form.Item>
-        </Form>
-        
-        <Alert
-          type="info"
-          style={{ marginBottom: '24px' }}
-          title="Accesos para probar la demo"
-          description={
-            <>
-              {ACCESOS_DEMO.map(({ usuario, clave, descripcion }) => (
-                <div key={usuario} style={{ marginBottom: '8px' }}>
-                  <Text strong>{descripcion}</Text>
-                  <div>Usuario: <Text code>{usuario}</Text> Contraseña: <Text code>{clave}</Text></div>
-                </div>
-              ))}
-              <Text type="secondary">Datos ficticios. Puedes explorar todo, pero no guardar cambios.</Text>
-            </>
-          }
-        />
-
-        <div className="login-footer">
-          <p style={{ color: '#8c8c8c', fontSize: '12px', textAlign: 'center' }}>
-            Sistema desarrollado para el acompañamiento integral de mujeres
-          </p>
-        </div>
-      </Card>
+  const accesos = (
+    <div className="accesos">
+      {ACCESOS_DEMO.map(({ usuario, clave, descripcion, detalle }) => (
+        <button key={usuario} type="button" disabled={loading} onClick={() => entrar({ email: usuario, password: clave })}>
+          <span><strong>{descripcion}</strong>{detalle}</span>
+          <ArrowRightOutlined />
+        </button>
+      ))}
+      <p>Los datos son ficticios y no se guardan cambios.</p>
     </div>
+  );
+
+  return (
+    <main className="entrada">
+      <p className="entrada-lema">Acompañamiento psicosocial a mujeres</p>
+      <h1>Parceras</h1>
+
+      <div className="entrada-demo">
+        <p>Seguimientos, riesgos y oportunidades de cada mujer en un solo lugar.</p>
+        <Popover content={accesos} title="¿Cómo quieres entrar?" trigger="click" placement="topLeft">
+          <Button type="primary" size="large" loading={loading}>Probar la demo</Button>
+        </Popover>
+      </div>
+
+      <section className="entrada-ingreso">
+        <h2>Inicia sesión</h2>
+        <Form name="login" layout="vertical" size="large" requiredMark={false} onFinish={entrar} disabled={loading}>
+          <Form.Item name="email" label="Usuario o correo" rules={[{ required: true, whitespace: true, message: 'Escribe tu usuario o correo' }]}>
+            <Input autoComplete="username" />
+          </Form.Item>
+          <Form.Item name="password" label="Contraseña" rules={[{ required: true, message: 'Escribe tu contraseña' }]}>
+            <Input.Password autoComplete="current-password" />
+          </Form.Item>
+          <Button type="primary" htmlType="submit" block loading={loading}>Entrar</Button>
+        </Form>
+      </section>
+    </main>
   );
 };
 
