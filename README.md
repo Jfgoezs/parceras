@@ -2,6 +2,8 @@
 
 Sistema de acompañamiento psicosocial: registro de parceras, caracterización, seguimientos con evidencias y oportunidades. Demo de portafolio con datos ficticios.
 
+**Demo:** https://parceras.vercel.app
+
 Un solo proyecto: React + Vite (`src/`), API Express (`server/`, publicada en Vercel desde `api/index.js`), reglas compartidas (`shared/`) y PostgreSQL con Prisma (`prisma/`).
 
 **Roles.** `ADMIN` ve todo y administra psicólogos, catálogos y parceras archivadas. `PSICOLOGO` solo accede a sus parceras asignadas.
