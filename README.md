@@ -1,70 +1,62 @@
-# Getting Started with Create React App
+# Parceras
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Sistema de acompañamiento psicosocial: registro de parceras, caracterización, seguimientos con evidencias y oportunidades. Demo de portafolio con datos ficticios.
 
-## Available Scripts
+Un solo proyecto: React + Vite (`src/`), API Express (`server/`, publicada en Vercel desde `api/index.js`), reglas compartidas (`shared/`) y PostgreSQL con Prisma (`prisma/`).
 
-In the project directory, you can run:
+**Roles.** `ADMIN` ve todo y administra psicólogos, catálogos y parceras archivadas. `PSICOLOGO` solo accede a sus parceras asignadas.
 
-### `npm start`
+## Uso local
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Requiere Node 22.12 o superior y PostgreSQL.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+1. `npm install`
+2. Copia `.env.example` como `.env` y completa `DATABASE_URL`, `DATABASE_URL_UNPOOLED` y `JWT_SECRET`.
+3. `npm run db:migrate` crea las tablas.
+4. `npm run db:seed` carga los catálogos. Se puede repetir: solo agrega lo que falta.
+5. Crea usuarios con una de estas opciones:
+   - `npm run db:admin`, con `ADMIN_EMAIL`, `ADMIN_NOMBRE` y `ADMIN_PASSWORD`.
+   - `npm run db:seed:demo`, con `DEMO_PASSWORD` y `ALLOW_DEMO_SEED=true`. Crea `admin@demo.example`, `psicologa1@demo.example` y `psicologa2@demo.example` con datos ficticios.
+6. `npm run dev` y abre http://localhost:3000
 
-### `npm test`
+### Si ya tienes una base creada con el `parceras.sql` original
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Haz primero una copia con `pg_dump`. Luego, una sola vez y antes de `db:migrate`:
 
-### `npm run build`
+```
+npx prisma migrate resolve --applied 0_init
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Variables
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+| Variable | Dónde | Uso |
+| --- | --- | --- |
+| `DATABASE_URL` | local y Vercel | Conexión de la app. En Neon, la cadena *pooled* (`-pooler`) |
+| `DATABASE_URL_UNPOOLED` | donde corran las migraciones | Conexión directa |
+| `JWT_SECRET` | local y Vercel | Firma de sesiones, mínimo 32 caracteres |
+| `BLOB_READ_WRITE_TOKEN` | Vercel | Evidencias. Debe ser un Blob store **privado** |
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Sin Blob, en local las evidencias se guardan en `uploads/`; en Vercel la subida queda deshabilitada.
 
-### `npm run eject`
+## Pruebas
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+`npm test` necesita `TEST_DATABASE_URL` apuntando a una base exclusiva de pruebas: **se borra en cada ejecución**.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Despliegue
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+1. **GitHub:** sube la rama principal.
+2. **Neon:** crea el proyecto y copia las cadenas *pooled* y directa.
+3. **Migraciones:** desde tu equipo, con el `.env` apuntando a Neon, ejecuta `npm run db:migrate`, `npm run db:seed` y crea los usuarios. El build de Vercel no migra la base.
+4. **Vercel:** importa el repositorio. `vercel.json` ya define el build y las rutas. Agrega `DATABASE_URL` y `JWT_SECRET`, y usa una región cercana a la de Neon.
+5. **Evidencias:** crea un Blob store privado, conéctalo al proyecto y vuelve a desplegar.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Lista de verificación
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- [ ] `/api/health` responde correctamente
+- [ ] Una clave incorrecta muestra el mensaje de error
+- [ ] El dashboard muestra los totales de la base
+- [ ] Se crea y edita una parcera
+- [ ] La caracterización guardada desde el último paso conserva los anteriores
+- [ ] Se sube, descarga y elimina una evidencia
+- [ ] Una psicóloga no ve parceras ajenas ni los menús de administración
+- [ ] Recargar en `/parceras` no da 404

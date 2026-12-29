@@ -178,7 +178,7 @@ const SeguimientosPage = () => {
     {
       title: 'Evidencias',
       width: 130,
-      render: (_, s) => <Button size="small" icon={<PaperClipOutlined />} onClick={() => setEvidenciasDe(s.id)}>{s.evidencias.length} archivos</Button>,
+      render: (_, s) => <Button size="small" icon={<PaperClipOutlined />} onClick={() => setEvidenciasDe(s.id)}>{s.evidencias.length} {s.evidencias.length === 1 ? 'archivo' : 'archivos'}</Button>,
     },
     !soloLectura && {
       title: 'Acciones',

@@ -116,6 +116,13 @@
 }
 
 /* Responsive */
+@media (max-width: 576px) {
+  /* !important: el elemento define display en línea */
+  .nombre-usuario {
+    display: none !important;
+  }
+}
+
 @media (max-width: 768px) {
   .ant-layout-header {
     padding: 0 16px;

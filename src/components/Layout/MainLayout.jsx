@@ -78,7 +78,7 @@ const MainLayout = () => {
             alignItems: 'center'
           }}
         >
-          <div style={{ 
+          <div className="nombre-usuario" style={{ 
             textAlign: 'right',
             lineHeight: '1.2', // ✅ Line-height más pequeño
             display: 'flex',

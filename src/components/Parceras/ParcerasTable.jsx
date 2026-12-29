@@ -69,7 +69,7 @@ const ParcerasTable = () => {
   );
 
   const columnas = [
-    { title: 'Documento', dataIndex: 'documento', width: 120, fixed: 'left', sorter: (a, b) => a.documento.localeCompare(b.documento) },
+    { title: 'Documento', dataIndex: 'documento', width: 140, fixed: 'left', sorter: (a, b) => a.documento.localeCompare(b.documento) },
     { title: 'Nombre Completo', dataIndex: 'nombre_completo', width: 200, sorter: (a, b) => a.nombre_completo.localeCompare(b.nombre_completo) },
     { title: 'Edad', dataIndex: 'edad', width: 80, sorter: (a, b) => (a.edad ?? 0) - (b.edad ?? 0), render: (v) => v ?? 'N/A' },
     { title: 'Teléfono', dataIndex: 'telefono', width: 120 },
