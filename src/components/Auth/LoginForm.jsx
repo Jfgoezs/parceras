@@ -1,12 +1,13 @@
 import { useState } from 'react';
-import { Form, Input, Button, Card, Typography, message } from 'antd';
+import { Alert, Form, Input, Button, Card, Typography, message } from 'antd';
 import { UserOutlined, LockOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
+import { ACCESOS_DEMO } from '../../../shared/dominio';
 import { authAPI, mensajeError } from '../../services/api';
 import { authService } from '../../services/auth';
 import './LoginForm.css';
 
-const { Title } = Typography;
+const { Text, Title } = Typography;
 
 const LoginForm = () => {
   const [loading, setLoading] = useState(false);
@@ -49,14 +50,13 @@ const LoginForm = () => {
           <Form.Item
             name="email"
             rules={[
-              { required: true, message: 'Por favor ingresa tu email' },
-              { type: 'email', message: 'Email no válido' }
+              { required: true, whitespace: true, message: 'Por favor ingresa tu usuario o email' }
             ]}
           >
             <Input
               prefix={<UserOutlined />}
-              placeholder="Email"
-              aria-label="Email"
+              placeholder="Usuario o email"
+              aria-label="Usuario o email"
               autoComplete="username"
               disabled={loading}
             />
@@ -90,6 +90,23 @@ const LoginForm = () => {
           </Form.Item>
         </Form>
         
+        <Alert
+          type="info"
+          style={{ marginBottom: '24px' }}
+          title="Accesos para probar la demo"
+          description={
+            <>
+              {ACCESOS_DEMO.map(({ usuario, clave, descripcion }) => (
+                <div key={usuario} style={{ marginBottom: '8px' }}>
+                  <Text strong>{descripcion}</Text>
+                  <div>Usuario: <Text code>{usuario}</Text> Contraseña: <Text code>{clave}</Text></div>
+                </div>
+              ))}
+              <Text type="secondary">Datos ficticios. Puedes explorar todo, pero no guardar cambios.</Text>
+            </>
+          }
+        />
+
         <div className="login-footer">
           <p style={{ color: '#8c8c8c', fontSize: '12px', textAlign: 'center' }}>
             Sistema desarrollado para el acompañamiento integral de mujeres

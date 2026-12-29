@@ -1,5 +1,5 @@
 import { Outlet, useNavigate } from 'react-router-dom';
-import { Layout, Typography, Space, Dropdown, Avatar } from 'antd';
+import { Alert, Layout, Typography, Space, Dropdown, Avatar } from 'antd';
 import { 
   LogoutOutlined,
   TagsOutlined,
@@ -143,6 +143,14 @@ const MainLayout = () => {
             boxShadow: '0 2px 8px rgba(0,0,0,0.06)'
           }}
         >
+          {user?.solo_lectura && (
+            <Alert
+              type="info"
+              showIcon
+              style={{ marginBottom: '24px' }}
+              title={`Estás viendo la demo como ${user.rol === 'ADMIN' ? 'administrador' : 'usuario (psicólogo)'}. Puedes explorar todo, pero no guardar cambios.`}
+            />
+          )}
           <DatosComunesProvider>
             <Outlet />
           </DatosComunesProvider>

@@ -58,6 +58,18 @@ describe('sesión', () => {
 });
 
 describe('permisos', () => {
+  it('una cuenta de solo lectura consulta pero no modifica', async () => {
+    await prisma.usuarios.create({ data: { email: 'admin', nombre_completo: 'Demo', rol: 'ADMIN', solo_lectura: true, password_hash: await bcrypt.hash('admin', 4) } });
+    const { body } = await request(app).post('/api/auth/login').send({ email: 'admin', password: 'admin' }).expect(200);
+    tokens.demo = body.token;
+    expect(body.user.solo_lectura).toBe(true);
+    await como('demo').get('/parceras/1090000001').expect(200);
+    await como('demo').get('/psicologos').expect(200);
+    await como('demo').put('/parceras/1090000001').send({ nombre_completo: 'X' }).expect(403);
+    await como('demo').delete('/parceras/1090000001').expect(403);
+    await como('demo').post('/catalogos').send({ catalogo: 'comuna', codigo: 'X', etiqueta: 'X' }).expect(403);
+    await como('demo').post('/seguimientos/seguimiento/1/evidencias/autorizar').send({}).expect(403);
+  });
   it('una psicóloga no ve ni edita parceras ajenas', async () => {
     expect((await como('eva').get('/parceras').expect(200)).body).toEqual([]);
     for (const seccion of ['parceras', 'caracterizacion', 'seguimientos', 'oportunidades']) {

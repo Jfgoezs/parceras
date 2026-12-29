@@ -2,7 +2,7 @@ import express from 'express';
 import prisma from './db.js';
 import { getDashboard } from './controllers/dashboard.controller.js';
 import { manejarErrores, noEncontrado } from './lib/http.js';
-import { authRequired } from './middlewares/auth.middleware.js';
+import { authRequired, bloquearSoloLectura } from './middlewares/auth.middleware.js';
 import authRoutes from './routes/auth.routes.js';
 import caracterizacionRoutes from './routes/caracterizacion.routes.js';
 import catalogosRoutes from './routes/catalogos.routes.js';
@@ -27,7 +27,7 @@ app.get('/api/health', async (req, res) => {
 app.use('/api/auth', authRoutes);
 
 // Todo lo que sigue exige sesión
-app.use('/api', authRequired);
+app.use('/api', authRequired, bloquearSoloLectura);
 app.get('/api/dashboard', getDashboard);
 app.use('/api/catalogos', catalogosRoutes);
 app.use('/api/psicologos', psicologosRoutes);

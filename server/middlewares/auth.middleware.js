@@ -10,11 +10,12 @@ export const firmarToken = (usuario) =>
   jwt.sign({ userId: usuario.id.toString() }, process.env.JWT_SECRET, { expiresIn: '24h', algorithm: 'HS256' });
 
 /** Datos del usuario que recibe el frontend (nunca incluye password_hash). */
-export const usuarioPublico = ({ id, email, nombre_completo, rol, psicologos }) => ({
+export const usuarioPublico = ({ id, email, nombre_completo, rol, solo_lectura, psicologos }) => ({
   id: id.toString(),
   email,
   nombre_completo,
   rol,
+  solo_lectura,
   psicologo_documento: psicologos?.documento ?? null,
 });
 
@@ -33,6 +34,14 @@ export async function authRequired(req, res, next) {
   req.user = usuarioPublico(usuario);
   next();
 }
+
+/** Las cuentas públicas de la demo solo pueden consultar. */
+export const bloquearSoloLectura = (req, res, next) => {
+  if (req.user.solo_lectura && !['GET', 'HEAD'].includes(req.method)) {
+    throw new HttpError(403, 'Cuenta de demostración: puedes explorar todo, pero no guardar cambios');
+  }
+  next();
+};
 
 export const soloAdmin = (req, res, next) => {
   if (req.user.rol !== 'ADMIN') throw new HttpError(403, 'Esta acción es solo para administradores');

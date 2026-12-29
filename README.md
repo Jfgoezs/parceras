@@ -2,7 +2,7 @@
 
 Sistema de acompañamiento psicosocial: registro de parceras, caracterización, seguimientos con evidencias y oportunidades. Demo de portafolio con datos ficticios.
 
-**Demo:** https://parceras.vercel.app
+**Demo:** https://parceras.jfgoezs.online. Entra con `admin` / `admin` (administrador) o `user` / `user` (psicólogo). Son cuentas de solo lectura con datos ficticios.
 
 Un solo proyecto: React + Vite (`src/`), API Express (`server/`, publicada en Vercel desde `api/index.js`), reglas compartidas (`shared/`) y PostgreSQL con Prisma (`prisma/`).
 
@@ -19,6 +19,7 @@ Requiere Node 22.12 o superior y PostgreSQL.
 5. Crea usuarios con una de estas opciones:
    - `npm run db:admin`, con `ADMIN_EMAIL`, `ADMIN_NOMBRE` y `ADMIN_PASSWORD`.
    - `npm run db:seed:demo`, con `DEMO_PASSWORD` y `ALLOW_DEMO_SEED=true`. Crea `admin@demo.example`, `psicologa1@demo.example` y `psicologa2@demo.example` con datos ficticios.
+   - `npm run db:seed:visitantes`, con `ALLOW_DEMO_SEED=true`. Crea los accesos públicos `admin` y `user`, de solo lectura. No lo uses con datos reales.
 6. `npm run dev` y abre http://localhost:3000
 
 ### Si ya tienes una base creada con el `parceras.sql` original

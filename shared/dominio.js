@@ -87,3 +87,9 @@ export function calcularEdad(fecha, hoy = new Date()) {
   const cumplio = hoy.getMonth() + 1 > mes || (hoy.getMonth() + 1 === mes && hoy.getDate() >= dia);
   return hoy.getFullYear() - anio - (cumplio ? 0 : 1);
 }
+
+/** Cuentas públicas de la demo, de solo lectura. Se muestran en el login y las crea prisma/seed-visitantes.js. */
+export const ACCESOS_DEMO = [
+  { usuario: 'admin', clave: 'admin', rol: 'ADMIN', nombre: 'Admin Demo', descripcion: 'Administrador' },
+  { usuario: 'user', clave: 'user', rol: 'PSICOLOGO', nombre: 'Usuario Demo', descripcion: 'Usuario (psicólogo)' },
+];
